@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Diwali Greeting Card</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #ffeb99, #ffcc66, #ff9966);
+      overflow: hidden;
+    }
+    /* Fireworks animation */
+    .firework {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: transparent;
+      border-radius: 50%;
+      animation: explode 1.5s infinite ease-in-out;
+    }
+    @keyframes explode {
+      0% { transform: scale(0); opacity: 1; }
+      100% { transform: scale(20); opacity: 0; }
+    }
+
+    /* Glowing diya effect */
+    .glow {
+      filter: drop-shadow(0 0 15px #ff9933) drop-shadow(0 0 25px #ff6600);
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen relative">
+
+  <!-- Fireworks elements -->
+  <div class="firework" style="top: 20%; left: 30%; background: #ffcc00;"></div>
+  <div class="firework" style="top: 50%; left: 70%; background: #ff6600;"></div>
+  <div class="firework" style="top: 80%; left: 40%; background: #ff3366;"></div>
+
+  <!-- Greeting Card -->
+  <div id="card" class="bg-white bg-opacity-90 shadow-2xl rounded-2xl p-8 max-w-md text-center border-4 border-yellow-400">
+    <h1 class="text-4xl font-extrabold text-yellow-600 mb-4 animate-bounce">🎆 Happy Diwali 🎇</h1>
+    <p class="text-gray-700 text-lg mb-6">
+      Wishing you and your family a festival full of lights, joy, and prosperity!  
+      May your life shine as bright as the diyas this Diwali! 🪔✨
+    </p>
+    
+    <img src="images/lamp.png" 
+         alt="Diwali Lamps" 
+         class="rounded-xl mx-auto mb-6 shadow-lg glow">
+
+    <div class="flex justify-center space-x-4">
+      <button id="shareBtn" 
+              class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full shadow-lg transition">
+        Share on WhatsApp 💚
+      </button>
+      <button id="downloadBtn" 
+              class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-full shadow-lg transition">
+        Download Card ⬇️
+      </button>
+    </div>
+
+    <p class="text-sm text-gray-600 mt-4">
+      — With love from <span class="font-semibold text-yellow-600">Chandru & Family</span>
+    </p>
+  </div>
+
+  <script>
+    // WhatsApp Share
+    document.getElementById("shareBtn").addEventListener("click", function() {
+      const message = "🎆 Happy Diwali! 🪔 Wishing you joy, light, and prosperity — From Chandru & Family ✨";
+      const url = encodeURIComponent("https://youtube.com/@riderchandru88");
+      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}%20${url}`;
+      window.open(whatsappUrl, "_blank");
+    });
+
+    // Download card as image
+    document.getElementById("downloadBtn").addEventListener("click", function() {
+      html2canvas(document.getElementById("card")).then(canvas => {
+        const link = document.createElement("a");
+        link.download = "Happy_Diwali_from_Chandru.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+    });
+  </script>
+
+</body>
+</html>
